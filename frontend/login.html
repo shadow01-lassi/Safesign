@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Sign Up — SafeSign AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+    }
+    
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-header p {
+      color: var(--text-muted);
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: white;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 1rem;
+    }
+
+    .auth-btn:hover {
+      opacity: 0.9;
+    }
+    .auth-btn:active {
+      transform: scale(0.98);
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .auth-toggle a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .auth-toggle a:hover {
+      color: var(--accent-secondary);
+    }
+
+    /* Form Mode states */
+    #signup-form { display: none; }
+    body.is-signup #login-form { display: none; }
+    body.is-signup #signup-form { display: block; }
+    
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      text-align: center;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">Safe<span>Sign</span> AI</div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="auth-container">
+    <div class="auth-card">
+      
+      <!-- LOGIN VIEW -->
+      <div id="login-form">
+        <div class="auth-header">
+          <h1>Welcome Back</h1>
+          <p>Sign in to continue to SafeSign AI</p>
+        </div>
+        
+        <form id="form-login">
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" required placeholder="you@example.com">
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <div id="login-error" class="error-msg"></div>
+          <button type="submit" class="auth-btn" id="btn-login">Sign In</button>
+        </form>
+
+        <div class="auth-toggle">
+          Don't have an account? <a id="go-signup">Sign up</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP VIEW -->
+      <div id="signup-form">
+        <div class="auth-header">
+          <h1>Create Account</h1>
+          <p>Start analyzing contracts in seconds</p>
+        </div>
+        
+        <form id="form-signup">
+          <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="signup-name" required placeholder="Jane Doe">
+          </div>
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="signup-email" required placeholder="you@example.com">
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" required placeholder="Create a strong password" minlength="6">
+          </div>
+          <div id="signup-error" class="error-msg"></div>
+          <button type="submit" class="auth-btn" id="btn-signup">Create Account</button>
+        </form>
+
+        <div class="auth-toggle">
+          Already have an account? <a id="go-login">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

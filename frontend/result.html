@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contract risk analysis results — view risk score, detected issues, and chat with your document.">
+  <title>Analysis Results — SafeSign AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand">
+          <div class="logo-icon">🛡️</div>
+          Safe<span class="highlight">Sign</span> AI
+        </a>
+        <div class="navbar-links">
+          <a href="index.html">Home</a>
+          <a href="upload.html" class="active">Analyze</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <div class="results-header">
+        <h2>📊 Analysis Results</h2>
+        <div>
+          <span class="filename-tag" id="result-filename">
+            📄 <span>document.pdf</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Two-column layout: results + chat -->
+      <div class="results-layout">
+
+        <!-- Left: Analysis Results -->
+        <div class="results-panel">
+
+          <!-- Risk Score Card -->
+          <div class="glass-card risk-score-card" id="risk-card">
+            <div class="score-ring">
+              <svg viewBox="0 0 160 160">
+                <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+                <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="68"
+                  stroke-dasharray="427.26"
+                  stroke-dashoffset="427.26">
+                </circle>
+              </svg>
+              <div class="score-value">
+                <span class="score-number" id="score-number">0</span>
+                <span class="score-label">Risk Score</span>
+              </div>
+            </div>
+            <div class="risk-level-badge" id="risk-badge">
+              <span id="risk-level-text">Low Risk</span>
+            </div>
+          </div>
+
+          <!-- Issues -->
+          <div class="glass-card analysis-section mt-lg">
+            <h3>🚨 Issues Detected</h3>
+            <ul class="issue-list" id="issues-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <!-- Clauses Found -->
+          <div class="glass-card analysis-section mt-lg">
+            <h3>📋 Clauses Found</h3>
+            <div class="clauses-grid" id="clauses-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- New analysis button -->
+          <div class="mt-lg text-center">
+            <a href="upload.html" class="btn btn-ghost">
+              ← Upload Another Contract
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Chat Panel -->
+        <div class="glass-card chat-panel" id="chat-panel">
+          <div class="chat-header">
+            <span class="chat-status"></span>
+            <h3>AI Chat Assistant</h3>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-message system">
+              👋 Ask me anything about your contract. I'll analyze it using AI.
+            </div>
+          </div>
+
+          <!-- Typing indicator -->
+          <div class="typing-indicator" id="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="chat-input-wrap">
+            <input type="text" id="chat-input" placeholder="Ask about this contract..."
+              autocomplete="off">
+            <button class="chat-send-btn" id="chat-send" title="Send message">➤</button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SafeSign AI — Smart Contract Risk Analyzer · Built with ❤️ and AI</p>
+    </footer>
+
+  </div>
+
+  <script src="js/result.js"></script>
+  <script src="js/chat.js"></script>
+
+</body>
+</html>

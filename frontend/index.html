@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeSign AI — Smart Contract Risk Analyzer powered by AI. Upload contracts, detect risks, and chat with your documents using local LLM.">
+  <title>SafeSign AI — Smart Contract Risk Analyzer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand">
+          <div class="logo-icon">🛡️</div>
+          Safe<span class="highlight">Sign</span> AI
+        </a>
+        <div class="navbar-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="upload.html">Analyze</a>
+          <a href="login.html" style="font-weight: 600; color: var(--accent-primary);">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          AI-Powered Contract Intelligence
+        </div>
+
+        <h1>
+          Analyze Contracts with<br>
+          <span class="gradient-text">AI Precision</span>
+        </h1>
+
+        <p>
+          Upload any contract PDF and get instant risk analysis powered by
+          advanced AI. Identify hidden risks, review clauses, and chat
+          with your documents — all locally and privately.
+        </p>
+
+        <div class="hero-actions">
+          <a href="upload.html" class="btn btn-primary btn-lg" id="cta-analyze">
+            🚀 Start Analyzing
+          </a>
+          <a href="#features" class="btn btn-ghost btn-lg" id="cta-learn">
+            Learn More ↓
+          </a>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features-grid" id="features">
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon purple">📄</div>
+          <h3>Smart PDF Analysis</h3>
+          <p>Upload any contract PDF and our engine extracts and analyzes every clause, detecting potential risks with keyword intelligence.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon green">🤖</div>
+          <h3>AI Chat Assistant</h3>
+          <p>Chat directly with your contract using a local LLM powered by Ollama. Ask questions, get legal-focused insights instantly.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon orange">🔒</div>
+          <h3>100% Private & Local</h3>
+          <p>Your documents never leave your machine. Everything runs locally — no cloud uploads, no data sharing, complete privacy.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SafeSign AI — Smart Contract Risk Analyzer · Built with ❤️ and AI</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

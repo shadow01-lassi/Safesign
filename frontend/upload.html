@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Upload your contract PDF for instant AI-powered risk analysis.">
+  <title>Upload Contract — SafeSign AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand">
+          <div class="logo-icon">🛡️</div>
+          Safe<span class="highlight">Sign</span> AI
+        </a>
+        <div class="navbar-links">
+          <a href="index.html">Home</a>
+          <a href="upload.html" class="active">Analyze</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <section class="upload-section">
+        <h2>📄 Upload Contract</h2>
+        <p class="subtitle">Drag & drop your PDF or click to browse. We'll analyze it instantly.</p>
+
+        <div class="glass-card">
+          <!-- Drop zone -->
+          <div class="upload-zone" id="upload-zone">
+            <span class="upload-icon">📁</span>
+            <div class="upload-text">
+              <h3>Drop your PDF here</h3>
+              <p>or <span class="browse-link">browse files</span> · PDF only, up to 25MB</p>
+            </div>
+          </div>
+
+          <input type="file" id="file-input" accept=".pdf,application/pdf">
+
+          <!-- Selected file display -->
+          <div class="selected-file" id="selected-file">
+            <span class="file-icon">📄</span>
+            <div class="file-info">
+              <div class="file-name" id="file-name">document.pdf</div>
+              <div class="file-size" id="file-size">2.4 MB</div>
+            </div>
+            <span class="remove-file" id="remove-file" title="Remove file">✕</span>
+          </div>
+
+          <!-- Upload button -->
+          <div class="upload-btn-wrap" id="upload-btn-wrap">
+            <button class="btn btn-primary btn-lg" id="upload-btn" style="width: 100%;">
+              🔍 Analyze Contract
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-spinner"></div>
+      <p id="loading-text">Uploading file...</p>
+      <p class="loading-sub" id="loading-subtext">Initializing analysis...</p>
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SafeSign AI — Smart Contract Risk Analyzer · Built with ❤️ and AI</p>
+    </footer>
+
+  </div>
+
+  <script src="js/upload.js"></script>
+
+</body>
+</html>
